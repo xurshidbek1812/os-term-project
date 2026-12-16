@@ -56,8 +56,8 @@ int main(int argc, char *argv[])
         int priority = argc >= 7 ? atoi(argv[6]) : 0;
 
         snprintf(message, sizeof(message),
-                 "SUBMIT %s %s %d\n",
-                 argv[5], argv[4], priority);
+                "SUBMIT %s %s %d\n",
+                argv[4], argv[5], priority);
 
     } else if (strcmp(argv[3], "status") == 0 ||
                strcmp(argv[3], "cancel") == 0 ||

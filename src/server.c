@@ -39,8 +39,20 @@ void *handle_client(void *arg)
     return NULL;
 }
 
-int main(void)
+int main(int argc, char *argv[])
 {
+    if (argc != 2) {
+        fprintf(stderr, "Usage: ./server <port>\n");
+        return 1;
+    }
+
+    int port = atoi(argv[1]);
+
+    if (port < 1 || port > 65535) {
+        fprintf(stderr, "Invalid port\n");
+        return 1;
+    }
+
     int server_fd;
     struct sockaddr_in server_addr;
 
@@ -60,7 +72,7 @@ int main(void)
 
     server_addr.sin_family = AF_INET;
     server_addr.sin_addr.s_addr = INADDR_ANY;
-    server_addr.sin_port = htons(SERVER_PORT);
+    server_addr.sin_port = htons(port);
 
     if (bind(server_fd, (struct sockaddr *)&server_addr,
              sizeof(server_addr)) < 0)
@@ -77,7 +89,7 @@ int main(void)
         return 1;
     }
 
-    printf("Server listening on port %d...\n", SERVER_PORT);
+    printf("Server listening on port %d...\n", port);
 
     while (1)
     {
