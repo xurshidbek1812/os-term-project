@@ -1,0 +1,26 @@
+#ifndef PROTOCOL_H
+#define PROTOCOL_H
+
+#define SERVER_PORT 5000
+#define MAX_COMMAND 1024
+#define MAX_JOB_ID 32
+#define MAX_MESSAGE 2048
+#define MAX_OUTPUT 65536
+
+#define MSG_SUBMIT "SUBMIT"
+#define MSG_STATUS "STATUS"
+#define MSG_CANCEL "CANCEL"
+#define MSG_FETCH "FETCH"
+
+#define MSG_HELLO "HELLO"
+#define MSG_READY "READY"
+#define MSG_JOB "JOB"
+#define MSG_RESULT "RESULT"
+
+#define STATE_QUEUED "QUEUED"
+#define STATE_RUNNING "RUNNING"
+#define STATE_DONE "DONE"
+#define STATE_KILLED "KILLED"
+#define STATE_CANCELLED "CANCELLED"
+
+#endif
