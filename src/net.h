@@ -67,4 +67,31 @@ static inline int recv_line(int fd, char *buffer, size_t size)
     return -1;
 }
 
+/* Receive exactly the requested number of bytes. */
+static inline int recv_exact(int fd, void *buffer, size_t length)
+{
+    char *p = buffer;
+    size_t received = 0;
+
+    while (received < length)
+    {
+        ssize_t n = read(fd, p + received, length - received);
+
+        if (n == 0)
+            return 0;
+
+        if (n < 0)
+        {
+            if (errno == EINTR)
+                continue;
+
+            return -1;
+        }
+
+        received += (size_t)n;
+    }
+
+    return 1;
+}
+
 #endif
